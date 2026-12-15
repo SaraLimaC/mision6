@@ -6,7 +6,9 @@ export type Post = {
   fecha: string;
 };
 
-const posts = (almacen.__posts ??= [
+const almacen = globalThis as typeof globalThis & { __posts?: Post[] };
+
+const posts: Post[] = (almacen.__posts ??= [
   {
     slug: 'hollow-knight-silksong',
     titulo: 'Hollow Knight: Silksong, ¿merece la espera?',
@@ -28,7 +30,15 @@ const posts = (almacen.__posts ??= [
     contenido: 'Aquí va el texto largo de la reseña...',
     fecha: '2026-09-28',
   },
-] as Post[]);
+]);
+
+export async function getPosts(): Promise<Post[]> {
+  return posts;
+}
+
+export async function getPostBySlug(slug: string): Promise<Post | undefined> {
+  return posts.find((p) => p.slug === slug);
+}
 
 export async function crearPost(datos: {
   titulo: string;
@@ -44,15 +54,11 @@ export async function crearPost(datos: {
 
   if (!slug || posts.some((p) => p.slug === slug)) return null;
 
-  const nuevo: Post = { slug, ...datos, fecha: new Date().toISOString().slice(0, 10) };
+  const nuevo: Post = {
+    slug,
+    ...datos,
+    fecha: new Date().toISOString().slice(0, 10),
+  };
   posts.unshift(nuevo);
   return nuevo;
-}
-//devuelve los posts
-export async function getPosts(): Promise<Post[]> {
-  return posts;
-}
-//busca el primer post que coincida con el slug, si no hay devuleve undefined
-export async function getPostBySlug(slug: string): Promise<Post | undefined> {
-  return posts.find((p) => p.slug === slug);
 }
