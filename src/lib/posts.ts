@@ -6,7 +6,7 @@ export type Post = {
   fecha: string;
 };
 
-const posts: Post[] = [
+const posts = (almacen.__posts ??= [
   {
     slug: 'hollow-knight-silksong',
     titulo: 'Hollow Knight: Silksong, ¿merece la espera?',
@@ -28,7 +28,26 @@ const posts: Post[] = [
     contenido: 'Aquí va el texto largo de la reseña...',
     fecha: '2026-09-28',
   },
-];
+] as Post[]);
+
+export async function crearPost(datos: {
+  titulo: string;
+  resumen: string;
+  contenido: string;
+}): Promise<Post | null> {
+  const slug = datos.titulo
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+  if (!slug || posts.some((p) => p.slug === slug)) return null;
+
+  const nuevo: Post = { slug, ...datos, fecha: new Date().toISOString().slice(0, 10) };
+  posts.unshift(nuevo);
+  return nuevo;
+}
 //devuelve los posts
 export async function getPosts(): Promise<Post[]> {
   return posts;
