@@ -5,14 +5,13 @@ import type { Post } from '@/lib/posts';
 export const dynamic = 'force-dynamic';
 
 async function getPostsDesdeApi(): Promise<Post[]> {
-  const base = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : 'http://localhost:3000';
+  const base = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}`: 'http://localhost:3000';
+
+  console.log('URL de la API:', `${base}/api/posts`);
 
   const res = await fetch(`${base}/api/posts`, { cache: 'no-store' });
-  if (!res.ok) throw new Error('No se pudieron cargar los posts'); // lo recoge error.tsx
+  console.log('Respuesta:', res.status, res.url, res.headers.get('content-type'));
+  if (!res.ok) throw new Error('No se pudieron cargar los posts'); 
   return res.json();
 }
 
@@ -38,7 +37,7 @@ export default async function BlogPage() {
       <ul className="space-y-4">
         {posts.map((p) => (
           <li key={p.slug} className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 transition hover:border-violet-500/60">
-            <Link href={`/blog/${p.slug}`}className="text-xl font-semibold transition hover:text-violet-400">
+            <Link href={`/blog/${p.slug}`} className="text-xl font-semibold transition hover:text-violet-400">
               {p.titulo}
             </Link>
 
