@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getPostBySlug, getPosts } from '@/lib/posts';
 
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
     const posts = await getPosts();
     return posts.map((p) => ({ slug: p.slug }));
