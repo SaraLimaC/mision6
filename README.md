@@ -1,6 +1,6 @@
 # Pixel Blog
 
-Mini-blog de videojuegos hecho con Next.js 16 (App Router), TypeScript y Tailwind CSS v4. Misión 6 «Boss Final: Next.js».
+Misión 6 «Boss Final: Next.js».
 
 ## Cómo ejecutarlo
 
