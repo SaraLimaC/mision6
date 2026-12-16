@@ -13,6 +13,8 @@ O para la producción:
 
 npm run build && npm start   
 
+Vercel : https://mision6-ten.vercel.app/
+
 Se trata de una página de reseñas de videojuegos donde puedes ver otras o publicar una tu mismo.
 
 ## Uso de IA
