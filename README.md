@@ -17,8 +17,28 @@ Se trata de una página de reseñas de videojuegos donde puedes ver otras o publ
 
 ## Uso de IA
 
+Usé a Claude y Chatgpt para :
 
+- Generar una estructura base de carpetas archivos para un proyecto de blog en Next.js.
 
+- Diseño e interfaz con Tailwind CSS (fondos con color, títulos decorados y botones).
+
+- Mejoras técnicas y de contenido para el proyecto: reforzar la validación del POST, limpiar layout.tsx, añadir not-found.tsx en blog/[slug] y rellenar los posts con contenido más realista.
+
+- Revisión de los Route Handlers (route.ts) y errores que me faltaban de 400
+
+Me devolvió: 
+- El orden y la estructura completa de carpetas para organizar el blog.
+
+- Clases y estilos de Tailwind CSS para los fondos, títulos y botones.
+
+- Validación en POST /api/posts para comprobar que el body sea un objeto plano, ni null ni array y devolver 400 si el título no genera un slug válido.
+
+- Contenido más real para los 3 posts.
+
+- Observaciones adicionales en la revisión de la API, route.ts.
+
+Y lo comprobé copiando y arracando el proyecto 
 ## Autopsia (decisiones discutibles)
 
 1. La lista hace fetch a mi propia API en vez de llamar a getPosts() directamente. Lo hice para consumir mi Route Handler desde el servidor, porque es una condición de lla misión. La alternativa descartada era importando getPosts(), en la página es más directo y suele ser el patrón habitual recomendado en Next.js pero entonces no cumplía el requisito.
