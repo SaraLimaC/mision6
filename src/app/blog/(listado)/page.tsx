@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import NuevoPostForm from '@/componentes/NuevoPostsForm';
+import NuevoPostForm from '@/componentes/NuevoPostForm';
 import type { Post } from '@/lib/posts';
 
 export const dynamic = 'force-dynamic';
