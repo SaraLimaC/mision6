@@ -6,12 +6,28 @@ export async function GET() {
   return NextResponse.json(await getPosts());
 }
 
-// POST /api/posts → 201 o 400
+// POST /api/posts → 201, 400 o 409
 export async function POST(request: Request) {
-  const body = await request.json();
-  const titulo = String(body.titulo ?? '').trim();
-  const resumen = String(body.resumen ?? '').trim();
-  const contenido = String(body.contenido ?? '').trim();
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: 'JSON inválido' }, { status: 400 });
+  }
+
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) {
+    return NextResponse.json({ error: 'Cuerpo no válido' }, { status: 400 });
+  }
+
+  const datos = body as {
+    titulo?: unknown;
+    resumen?: unknown;
+    contenido?: unknown;
+  };
+
+  const titulo = String(datos.titulo ?? '').trim();
+  const resumen = String(datos.resumen ?? '').trim();
+  const contenido = String(datos.contenido ?? '').trim();
 
   if (!titulo || !resumen) {
     return NextResponse.json(
@@ -30,8 +46,8 @@ export async function POST(request: Request) {
 
   if (await getPostBySlug(slug)) {
     return NextResponse.json(
-      { error: 'Ya existe un post con ese título' },
-      { status: 400 }
+      { error: 'Ya existe un post con ese slug' },
+      { status: 409 }
     );
   }
 
