@@ -27,7 +27,7 @@ Usé a Claude y Chatgpt para :
 
 - Mejoras técnicas y de contenido para el proyecto: reforzar la validación del POST, limpiar layout.tsx, añadir not-found.tsx en blog/[slug] y rellenar los posts con contenido más realista.
 
-- Revisión de los Route Handlers (route.ts) y errores que me faltaban de 400
+- Revisión de los Route Handlers en route.ts y errores que me faltaban de 400 y comprobaciones de body, como la falta de comprobar que sea un objeto.
 
 Me devolvió: 
 - El orden y la estructura completa de carpetas para organizar el blog.
