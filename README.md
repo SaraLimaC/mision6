@@ -29,6 +29,8 @@ Usé a Claude y Chatgpt para :
 
 - Revisión de los Route Handlers en route.ts y errores que me faltaban de 400 y comprobaciones de body, como la falta de comprobar que sea un objeto.
 
+- Para revisar la combinación de generateStaticParams() y dynamicParams en la página de detalle de los artículos.
+
 Me devolvió: 
 - El orden y la estructura completa de carpetas para organizar el blog.
 
@@ -39,6 +41,8 @@ Me devolvió:
 - Contenido más real para los 3 posts.
 
 - Observaciones adicionales en la revisión de la API, route.ts.
+
+- Me dijo que  la línea : dynamicParams = true permite resolver también slugs que no estaban incluidos en esa lista
 
 Y lo comprobé copiando y arracando el proyecto 
 ## Autopsia (decisiones discutibles)
