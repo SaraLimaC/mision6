@@ -15,23 +15,25 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'JSON no válido' }, { status: 400 });
     }
 
+    // Comprobar que sea un objeto plano y no null ni array
+    if (typeof body !== 'object' || body === null || Array.isArray(body)) {
+        return NextResponse.json(
+        { error: 'El cuerpo debe ser un objeto JSON.' },{ status: 400 });
+    }
+
     const titulo = String(body.titulo ?? '').trim();
     const resumen = String(body.resumen ?? '').trim();
     const contenido = String(body.contenido ?? '').trim();
 
     if (!titulo || !resumen) {
         return NextResponse.json(
-        { error: 'El título y el resumen son obligatorios' },
-        { status: 400 }
-        );
+        { error: 'El título y el resumen son obligatorios' },{ status: 400 });
     }
 
     const nuevo = await crearPost({ titulo, resumen, contenido });
     if (!nuevo) {
         return NextResponse.json(
-        { error: 'Ya existe un post con ese título (o no es válido)' },
-        { status: 409 }
-        );
+        { error: 'Ya existe un post con ese título (o no es válido)' },{ status: 409 });
     }
 
     return NextResponse.json(nuevo, { status: 201 });
