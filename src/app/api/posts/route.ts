@@ -25,9 +25,16 @@ export async function POST(request: Request) {
     contenido?: unknown;
   };
 
-  const titulo = String(datos.titulo ?? '').trim();
-  const resumen = String(datos.resumen ?? '').trim();
-  const contenido = String(datos.contenido ?? '').trim();
+  if (typeof datos.titulo !== 'string' || typeof datos.resumen !== 'string' || typeof datos.contenido !== 'string') {
+    return NextResponse.json(
+      { error: 'El título, resumen y contenido deben ser textos' },
+      { status: 400 }
+    );
+  }
+
+  const titulo = datos.titulo.trim();
+  const resumen = datos.resumen.trim();
+  const contenido = datos.contenido.trim();
 
   if (!titulo || !resumen) {
     return NextResponse.json(
@@ -52,12 +59,12 @@ export async function POST(request: Request) {
   }
 
   const nuevo = await crearPost({ titulo, resumen, contenido });
+
   if (!nuevo) {
     return NextResponse.json(
-      { error: 'No se pudo crear el post' },
-      { status: 400 }
+      { error: 'Ya existe un post con ese slug' },
+      { status: 409 }
     );
   }
-
   return NextResponse.json(nuevo, { status: 201 });
 }
