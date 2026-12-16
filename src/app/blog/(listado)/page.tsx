@@ -5,13 +5,15 @@ import type { Post } from '@/lib/posts';
 export const dynamic = 'force-dynamic';
 
 async function getPostsDesdeApi(): Promise<Post[]> {
-  const base = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}`: 'http://localhost:3000';
 
-  console.log('URL de la API:', `${base}/api/posts`);
+  const base = process.env.API_BASE_URL;
+
+  if (!base) throw new Error('Falta configurar API_BASE_URL');
 
   const res = await fetch(`${base}/api/posts`, { cache: 'no-store' });
-  console.log('Respuesta:', res.status, res.url, res.headers.get('content-type'));
-  if (!res.ok) throw new Error('No se pudieron cargar los posts'); 
+
+  if (!res.ok) throw new Error('No se pudieron cargar los posts');
+
   return res.json();
 }
 
