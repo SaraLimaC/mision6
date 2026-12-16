@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import { getPostBySlug, getPosts } from '@/lib/posts';
 
 export async function generateStaticParams() {
@@ -26,10 +27,36 @@ export default async function PostPage({ params, }:
     if (!post) notFound();
 
     return (
-        <article className="mx-auto max-w-3xl p-8">
-        <h1 className="text-3xl font-bold">{post.titulo}</h1>
-        <p className="text-sm text-gray-400">{post.fecha}</p>
-        <p className="mt-6">{post.contenido}</p>
-        </article>
+        <article className="mx-auto max-w-3xl px-6 py-12">
+            <header className="mb-10 border-b border-slate-800 pb-8">
+                <Link href="/blog" className="text-sm font-semibold text-cyan-400 transition hover:text-cyan-300">
+                ← Volver a los artículos
+                </Link>
+
+                <p className="mt-8 text-sm font-semibold uppercase tracking-widest text-violet-400">
+                    Pixel Blog / Reseña
+                </p>
+
+                <h1 className="mt-4 text-4xl font-bold leading-tight">
+                    {post.titulo}
+                </h1>
+
+                <p className="mt-4 text-sm text-slate-500">
+                    Publicado el {post.fecha}
+                </p>
+            </header>
+
+            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-6">
+                <p className="whitespace-pre-line text-base leading-8 text-slate-300">
+                    {post.contenido}
+                </p>
+            </div>
+
+            <footer className="mt-10 border-t border-slate-800 pt-6">
+                <Link href="/blog" className="font-semibold text-violet-400 transition hover:text-violet-300">
+                    ← Más artículos
+                </Link>
+            </footer>
+    </article>
     );
 }

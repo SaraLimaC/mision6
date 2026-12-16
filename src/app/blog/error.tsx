@@ -1,4 +1,4 @@
-'use client'; // error.tsx es Client Component
+'use client'; 
 
 export default function Error({
   error,

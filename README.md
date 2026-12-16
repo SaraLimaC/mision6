@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pixel Blog
 
-## Getting Started
+Mini-blog de videojuegos hecho con Next.js 16 (App Router), TypeScript y Tailwind CSS v4. Misión 6 «Boss Final: Next.js».
 
-First, run the development server:
+## Cómo ejecutarlo
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Ejecuta:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+npm install
+npm run dev      
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+O para la producción: 
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+npm run build && npm start   
 
-## Learn More
+Se trata de una página de reseñas de videojuegos donde puedes ver otras o publicar una tu mismo.
 
-To learn more about Next.js, take a look at the following resources:
+## Uso de IA
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Autopsia (decisiones discutibles)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. La lista hace fetch a mi propia API en vez de llamar a getPosts() directamente. Lo hice para consumir mi Route Handler desde el servidor, porque es una condición de lla misión. La alternativa descartada era importando getPosts(), en la página es más directo y suele ser el patrón habitual recomendado en Next.js pero entonces no cumplía el requisito.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2. Datos en un array en memoria guardado en globalThis. Funciona sin base de datos, pero no persiste entre reinicios ni entre instancias. La alternativa descartada: una base de datos real o un fichero JSON, pero el el servidor no la compartía entre distintas instancias y los usamos para los ejercicios.
