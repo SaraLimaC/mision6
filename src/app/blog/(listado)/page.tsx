@@ -5,11 +5,7 @@ import type { Post } from '@/lib/posts';
 export const dynamic = 'force-dynamic';
 
 async function getPostsDesdeApi(): Promise<Post[]> {
-  const base =
-  process.env.SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'http://localhost:3000');
+  const base = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}`: 'http://localhost:3000';
 
   console.log('URL de la API:', `${base}/api/posts`);
 
